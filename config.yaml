@@ -1,0 +1,37 @@
+dataset:
+  hf_repo: "facebook/BigOBench"
+  subset_size: 80
+  difficulty_balance: ["A", "B", "C", "D"]
+  output_path: "data/subset.jsonl"
+
+profiler:
+  input_sizes: [100, 200, 500, 1000, 2000, 5000]
+  repeats_per_size: 3
+  warmup_runs: 1
+  basis_functions: ["1", "log_n", "n", "n_log_n", "n_squared"]
+  simplicity_prior_gap: 0.10  # prefer lower-order class when residual gap <10%
+
+sandbox:
+  wall_timeout_sec: 10
+  memory_limit_mb: 512
+  cpu_limit_sec: 15
+
+llm:
+  default_backend: "groq"
+  default_model: "llama-3.3-70b-versatile"
+  temperature: 0.2
+  max_tokens: 2048
+  cache_dir: ".cache/llm"
+  retries: 3
+
+feedback_loop:
+  max_iterations: 3
+  target_time_classes:
+    - "O(n)"
+    - "O(n log n)"
+    - "O(n^2)"
+
+pipeline:
+  n_problems: 20
+  tasks: ["synthesis", "prediction", "constrained_generation"]
+  results_dir: "results"
